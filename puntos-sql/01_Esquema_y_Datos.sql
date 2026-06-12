@@ -64,6 +64,7 @@ create table clientes(
 	email varchar(100) not null unique,
 	contrasenia char(16) not null,
 	id_municipio int not null,
+ direccion_envio int not null,
 	fecha_registro timestamp default current_timestamp(),
 	foreign key (id_municipio) references municipios(id_municipio)
 );
