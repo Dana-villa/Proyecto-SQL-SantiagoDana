@@ -1,0 +1,26 @@
+USE ecommerce_proyecto;
+
+CREATE TABLE Auditoria_Clientes(
+id_auditoria INT AUTO_INCREMENT PRIMARY KEY,
+id_cliente INT,
+campo_modificado ENUM ('email', 'direccion_envio'),
+valor_antiguo VARCHAR(200),
+valor_nuevo VARCHAR(200) NOT NULL,
+fecha_modificada DATETIME DEFAULT CURRENT_TIMESTAMP(),
+FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
+);
+
+
+CREATE TRIGGER trg_audit_cliente_after_update 
+AFTER UPDATE ON clientes
+FOR EACH ROW
+BEGIN
+	IF OLD.email <> NEW.email THEN 
+		INSERT INTO Auditoria_Clientes(id_cliente, campo_modificado,valor_antiguo, valor_nuevo)
+		VALUES (OLD.id_cliente, 'email', OLD.email, NEW.email)
+	END IF;
+	IF OLD.direccion_envio <> NEW.direccion_envio THEN 
+		INSERT INTO Auditoria_Clientes(id_cliente, campo_modificado,valor antiguo, valor_nuevo)
+		VALUES (OLD.direccion_envio, 'direccion_envio', OLD.direccion_envio, NEW.direccion_envio)
+	END IF;
+END
